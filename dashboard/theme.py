@@ -96,19 +96,20 @@ def inject_css() -> None:
             background: #131B2E;
             border: 1px solid #1E2D4A;
             border-radius: 12px;
-            padding: 0.95rem 1.05rem;
+            padding: 0.85rem 0.85rem;
             min-height: 112px;
             box-sizing: border-box;
-            overflow: hidden;
         }
         .kpi-label {
             color: #94A3B8;
             font-size: 0.68rem;
             text-transform: uppercase;
             letter-spacing: 0.03em;
+            line-height: 1.25;
             margin-bottom: 0.35rem;
-            white-space: nowrap;
-            word-break: keep-all;
+            white-space: normal;
+            overflow-wrap: normal;
+            word-break: normal;
         }
         .kpi-value {
             color: #F8FAFC;
@@ -118,11 +119,12 @@ def inject_css() -> None:
         }
         .kpi-sub {
             color: #64748B;
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             margin-top: 0.35rem;
             line-height: 1.25;
-            white-space: nowrap;
-            word-break: keep-all;
+            white-space: normal;
+            overflow-wrap: normal;
+            word-break: normal;
         }
         .pill {
             display: inline-block;
