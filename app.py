@@ -69,55 +69,153 @@ def get_storage():
     return LocalTempStorage()
 
 
-def _seed_all_scenarios(repo: SentinelRepository, storage) -> None:
+class _ScenarioStagingRepo:
+    """In-memory staging repository for a single scenario during LangGraph seeding.
+
+    Allows every frame to pass through the genuine 13-node LangGraph workflow
+    (including generate_session_summary) without paying 40-50 remote DB roundtrips
+    per scenario on Neon PostgreSQL. Flushed atomically via bulk_save_session_bundle.
+    """
+
+    def __init__(self) -> None:
+        self.sessions: dict[str, dict] = {}
+        self.frames: dict[str, dict] = {}
+        self.detections: dict[str, dict] = {}
+        self.events: dict[str, dict] = {}
+        self.alerts: dict[str, dict] = {}
+
+    def upsert_session(self, **kwargs) -> dict:
+        sid = kwargs["session_id"]
+        cur = self.sessions.get(sid, {"session_id": sid, "metadata_json": {}})
+        for k, v in kwargs.items():
+            if v is not None or k not in cur:
+                cur[k] = v
+        self.sessions[sid] = cur
+        return cur
+
+    def get_session(self, session_id: str) -> dict | None:
+        return self.sessions.get(session_id)
+
+    def save_frame(self, frame: dict) -> None:
+        fid = frame["frame_id"]
+        if fid not in self.frames:
+            self.frames[fid] = dict(frame)
+        else:
+            self.frames[fid].update(
+                {k: v for k, v in frame.items() if k in ("description", "image_path", "description_provider") and v is not None}
+            )
+
+    def save_detections(self, detections: list[dict]) -> None:
+        for d in detections:
+            self.detections.setdefault(d["detection_id"], dict(d))
+
+    def upsert_event(self, evt: dict) -> None:
+        eid = evt["event_id"]
+        self.events[eid] = dict(evt)
+
+    def save_alert(self, alert: dict) -> bool:
+        aid = alert["alert_id"]
+        if aid in self.alerts:
+            return False
+        self.alerts[aid] = dict(alert)
+        return True
+
+    def search_frames(self, session_id: str | None = None, limit: int = 1000, **_kw) -> list[dict]:
+        rows = [f for f in self.frames.values() if not session_id or f["session_id"] == session_id]
+        return rows[:limit]
+
+    def get_detections(self, session_id: str | None = None) -> list[dict]:
+        out = []
+        for d in self.detections.values():
+            f = self.frames.get(d["frame_id"])
+            if not f:
+                continue
+            if session_id and f["session_id"] != session_id:
+                continue
+            out.append({**d, "timestamp": f["timestamp"], "location": f.get("location"), "session_id": f["session_id"], "input_source": f.get("input_source", "synthetic")})
+        return out
+
+    def list_events(self, session_id: str | None = None, limit: int = 1000, **_kw) -> list[dict]:
+        rows = [e for e in self.events.values() if not session_id or e["session_id"] == session_id]
+        return rows[:limit]
+
+    def list_alerts(self, session_id: str | None = None, limit: int = 1000, **_kw) -> list[dict]:
+        out = []
+        for a in self.alerts.values():
+            if session_id:
+                ev = self.events.get(a["event_id"])
+                if not ev or ev["session_id"] != session_id:
+                    continue
+            out.append(a)
+        return out[:limit]
+
+
+def _seed_all_scenarios(repo: SentinelRepository, storage) -> tuple[int, list[str]]:
     scenarios = build_all_scenarios()
     rules_cfg = load_security_rules()
     rule_engine = SecurityRuleEngine(rules_cfg)
     provider = create_provider("builtin")
-    deps = SentinelRuntimeDeps(
-        repository=repo,
-        storage=storage,
-        provider=provider,
-        rule_engine=rule_engine,
-        external_ai_enabled=False,
-    )
-    graph = build_sentinel_graph(deps)
 
     prog = st.sidebar.progress(0.0, text="Seeding 12 scenarios...")
+    seeded_count = 0
+    errors_out: list[str] = []
+
     for s_idx, scn in enumerate(scenarios):
         sid = f"SEED-{scn.scenario_id}"
-        repo.upsert_session(
-            session_id=sid,
-            session_name=f"{scn.scenario_id}: {scn.name}",
-            input_mode="synthetic",
-            processing_status="RUNNING",
-            started_at=scn.start_time,
-            metadata_json={"scenario_id": scn.scenario_id, "seeded": True},
-        )
-        state = {
-            "session_id": sid,
-            "session_name": f"{scn.scenario_id}: {scn.name}",
-            "input_mode": "synthetic",
-            "tracked_entities_snapshot": {},
-            "event_manager_snapshot": {},
-            "alert_manager_snapshot": {},
-            "detection_history": [],
-            "errors": [],
-        }
-        for idx, frame in enumerate(scn.frames):
-            img_bytes = render_synthetic_frame_bytes(frame)
-            state = graph.invoke(
-                {
-                    **state,
-                    "frame_index": idx,
-                    "raw_input": frame.model_dump(),
-                    "image_bytes": img_bytes,
-                    "image_path": None,
-                    "session_complete": idx == len(scn.frames) - 1,
-                }
+        prog.progress(s_idx / len(scenarios), text=f"Processing {scn.scenario_id} ({s_idx+1}/12)...")
+        try:
+            staging = _ScenarioStagingRepo()
+            staging.upsert_session(
+                session_id=sid,
+                session_name=f"{scn.scenario_id}: {scn.name}",
+                input_mode="synthetic",
+                processing_status="RUNNING",
+                started_at=scn.start_time,
+                metadata_json={"scenario_id": scn.scenario_id, "seeded": True},
             )
+            deps = SentinelRuntimeDeps(
+                repository=staging,  # type: ignore[arg-type]
+                storage=storage,
+                provider=provider,
+                rule_engine=rule_engine,
+                external_ai_enabled=False,
+            )
+            graph = build_sentinel_graph(deps)
+            state = {
+                "session_id": sid,
+                "session_name": f"{scn.scenario_id}: {scn.name}",
+                "input_mode": "synthetic",
+                "tracked_entities_snapshot": {},
+                "event_manager_snapshot": {},
+                "alert_manager_snapshot": {},
+                "detection_history": [],
+                "errors": [],
+            }
+            for idx, frame in enumerate(scn.frames):
+                img_bytes = render_synthetic_frame_bytes(frame)
+                state = graph.invoke(
+                    {
+                        **state,
+                        "frame_index": idx,
+                        "raw_input": frame.model_dump(),
+                        "image_bytes": img_bytes,
+                        "image_path": None,
+                        "session_complete": idx == len(scn.frames) - 1,
+                    }
+                )
+            repo.bulk_save_session_bundle(
+                session_data=staging.sessions[sid],
+                frames=list(staging.frames.values()),
+                detections=list(staging.detections.values()),
+                events=list(staging.events.values()),
+                alerts=list(staging.alerts.values()),
+            )
+            seeded_count += 1
+        except Exception as exc:
+            errors_out.append(f"{sid}: {type(exc).__name__}: {exc}")
         prog.progress((s_idx + 1) / len(scenarios), text=f"Seeded {scn.scenario_id} ({s_idx+1}/12)")
     prog.empty()
+    return seeded_count, errors_out
 
 
 def main() -> None:
@@ -181,8 +279,17 @@ def main() -> None:
 
         st.divider()
         if st.button("⚡ Seed All 12 Scenarios (134 frames)", use_container_width=True):
-            _seed_all_scenarios(repo, storage)
-            st.success("Seeded 12 synthetic scenarios through LangGraph.")
+            seeded_count, seed_errors = _seed_all_scenarios(repo, storage)
+            if seed_errors:
+                st.session_state["_seed_feedback"] = (
+                    "warning",
+                    f"Seeded {seeded_count}/12 scenarios. Errors: {'; '.join(seed_errors[:3])}",
+                )
+            else:
+                st.session_state["_seed_feedback"] = (
+                    "success",
+                    f"Seeded all {seeded_count}/12 synthetic scenarios (134 frames) through LangGraph.",
+                )
             st.rerun()
 
         st.divider()
@@ -253,6 +360,13 @@ def main() -> None:
     )
 
     loit_override = st.session_state.get("loitering_override")
+
+    if "_seed_feedback" in st.session_state:
+        kind, msg = st.session_state.pop("_seed_feedback")
+        if kind == "success":
+            st.success(msg)
+        else:
+            st.warning(msg)
 
     if nav == "Overview":
         render_overview(

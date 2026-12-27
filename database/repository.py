@@ -125,22 +125,214 @@ class SentinelRepository:
     def save_detections(self, detections: list[dict[str, Any]]) -> None:
         if not detections:
             return
+        det_ids = [d["detection_id"] for d in detections]
         with self.db.session_scope() as s:
-            for det in detections:
-                if s.get(DetectionModel, det["detection_id"]) is None:
-                    s.add(
-                        DetectionModel(
-                            detection_id=det["detection_id"],
-                            frame_id=det["frame_id"],
-                            object_type=det["object_type"],
-                            tracking_id=det.get("tracking_id"),
-                            confidence=float(det.get("confidence", 0.0)),
-                            bounding_box=list(det["bounding_box"])
-                            if det.get("bounding_box") is not None
-                            else None,
-                            attributes=det.get("attributes") or {},
-                        )
+            existing = {
+                row[0]
+                for row in s.execute(
+                    select(DetectionModel.detection_id).where(
+                        DetectionModel.detection_id.in_(det_ids)
                     )
+                ).all()
+            }
+            new_rows = [
+                DetectionModel(
+                    detection_id=det["detection_id"],
+                    frame_id=det["frame_id"],
+                    object_type=det["object_type"],
+                    tracking_id=det.get("tracking_id"),
+                    confidence=float(det.get("confidence", 0.0)),
+                    bounding_box=list(det["bounding_box"])
+                    if det.get("bounding_box") is not None
+                    else None,
+                    attributes=det.get("attributes") or {},
+                )
+                for det in detections
+                if det["detection_id"] not in existing
+            ]
+            if new_rows:
+                s.add_all(new_rows)
+
+    def bulk_save_session_bundle(
+        self,
+        session_data: dict[str, Any],
+        frames: list[dict[str, Any]],
+        detections: list[dict[str, Any]],
+        events: list[dict[str, Any]],
+        alerts: list[dict[str, Any]],
+    ) -> None:
+        """Persist an entire session (frames, detections, events, alerts) in ONE atomic transaction.
+
+        Reduces remote Neon PostgreSQL roundtrips from ~40-50 commits/scenario down to 1 commit/scenario.
+        """
+
+        def _commit_bundle() -> None:
+            with self.db.session_scope() as s:
+                sid = session_data["session_id"]
+                sess = s.get(SessionModel, sid)
+                if sess is None:
+                    sess = SessionModel(
+                        session_id=sid,
+                        session_name=session_data["session_name"],
+                        input_mode=session_data["input_mode"],
+                        started_at=session_data.get("started_at") or datetime.utcnow(),
+                        completed_at=session_data.get("completed_at"),
+                        processing_status=session_data.get("processing_status", "COMPLETED"),
+                        summary=session_data.get("summary"),
+                        metadata_json=session_data.get("metadata_json") or {},
+                    )
+                    s.add(sess)
+                    s.flush()
+                else:
+                    sess.session_name = session_data["session_name"]
+                    sess.processing_status = session_data.get("processing_status", sess.processing_status)
+                    if session_data.get("completed_at") is not None:
+                        sess.completed_at = session_data["completed_at"]
+                    if session_data.get("summary") is not None:
+                        sess.summary = session_data["summary"]
+                    if session_data.get("metadata_json") is not None:
+                        sess.metadata_json = session_data["metadata_json"]
+
+                # Frames
+                if frames:
+                    f_ids = [f["frame_id"] for f in frames]
+                    existing_frames = {
+                        obj.frame_id: obj
+                        for obj in s.scalars(
+                            select(FrameModel).where(FrameModel.frame_id.in_(f_ids))
+                        ).all()
+                    }
+                    new_frames = []
+                    for f in frames:
+                        obj = existing_frames.get(f["frame_id"])
+                        if obj is None:
+                            new_frames.append(
+                                FrameModel(
+                                    frame_id=f["frame_id"],
+                                    session_id=f["session_id"],
+                                    timestamp=f["timestamp"],
+                                    location=f.get("location"),
+                                    latitude=f.get("latitude"),
+                                    longitude=f.get("longitude"),
+                                    altitude=f.get("altitude"),
+                                    description=f.get("description"),
+                                    image_path=f.get("image_path"),
+                                    input_source=f.get("input_source", "synthetic"),
+                                    description_provider=f.get("description_provider", "builtin"),
+                                )
+                            )
+                        else:
+                            obj.description = f.get("description", obj.description)
+                            obj.image_path = f.get("image_path", obj.image_path)
+                            obj.description_provider = f.get(
+                                "description_provider", obj.description_provider
+                            )
+                    if new_frames:
+                        s.add_all(new_frames)
+                        s.flush()
+
+                # Detections
+                if detections:
+                    d_ids = [d["detection_id"] for d in detections]
+                    existing_dets = {
+                        row[0]
+                        for row in s.execute(
+                            select(DetectionModel.detection_id).where(
+                                DetectionModel.detection_id.in_(d_ids)
+                            )
+                        ).all()
+                    }
+                    new_dets = [
+                        DetectionModel(
+                            detection_id=d["detection_id"],
+                            frame_id=d["frame_id"],
+                            object_type=d["object_type"],
+                            tracking_id=d.get("tracking_id"),
+                            confidence=float(d.get("confidence", 0.0)),
+                            bounding_box=list(d["bounding_box"])
+                            if d.get("bounding_box") is not None
+                            else None,
+                            attributes=d.get("attributes") or {},
+                        )
+                        for d in detections
+                        if d["detection_id"] not in existing_dets
+                    ]
+                    if new_dets:
+                        s.add_all(new_dets)
+
+                # Events
+                if events:
+                    e_ids = [e["event_id"] for e in events]
+                    existing_events = {
+                        obj.event_id: obj
+                        for obj in s.scalars(
+                            select(EventModel).where(EventModel.event_id.in_(e_ids))
+                        ).all()
+                    }
+                    new_events = []
+                    for e in events:
+                        obj = existing_events.get(e["event_id"])
+                        if obj is None:
+                            new_events.append(
+                                EventModel(
+                                    event_id=e["event_id"],
+                                    session_id=e["session_id"],
+                                    event_type=e["event_type"],
+                                    tracking_id=e.get("tracking_id"),
+                                    first_seen=e["first_seen"],
+                                    last_seen=e["last_seen"],
+                                    duration=float(e.get("duration", 0.0)),
+                                    location=e.get("location"),
+                                    description=e.get("description"),
+                                    severity=e.get("severity", "NONE"),
+                                    evidence_frame_ids=list(e.get("evidence_frame_ids") or []),
+                                    status=e.get("status", "DETECTED"),
+                                )
+                            )
+                        else:
+                            obj.event_type = e.get("event_type", obj.event_type)
+                            obj.last_seen = e.get("last_seen", obj.last_seen)
+                            obj.duration = float(e.get("duration", obj.duration))
+                            obj.location = e.get("location", obj.location)
+                            obj.description = e.get("description", obj.description)
+                            obj.severity = e.get("severity", obj.severity)
+                            obj.evidence_frame_ids = list(e.get("evidence_frame_ids") or [])
+                            obj.status = e.get("status", obj.status)
+                    if new_events:
+                        s.add_all(new_events)
+                        s.flush()
+
+                # Alerts
+                if alerts:
+                    a_ids = [a["alert_id"] for a in alerts]
+                    existing_alerts = {
+                        row[0]
+                        for row in s.execute(
+                            select(AlertModel.alert_id).where(AlertModel.alert_id.in_(a_ids))
+                        ).all()
+                    }
+                    new_alerts = [
+                        AlertModel(
+                            alert_id=a["alert_id"],
+                            event_id=a["event_id"],
+                            severity=a["severity"],
+                            rule_name=a["rule_name"],
+                            alert_message=a["alert_message"],
+                            timestamp=a["timestamp"],
+                            location=a.get("location"),
+                            tracking_id=a.get("tracking_id"),
+                            supporting_frame_ids=list(a.get("supporting_frame_ids") or []),
+                            confidence=a.get("confidence"),
+                            status=a.get("status", "OPEN"),
+                            acknowledged_at=a.get("acknowledged_at"),
+                        )
+                        for a in alerts
+                        if a["alert_id"] not in existing_alerts
+                    ]
+                    if new_alerts:
+                        s.add_all(new_alerts)
+
+        self.db._execute_with_retry(_commit_bundle)
 
     # --- Events ---
     def upsert_event(self, evt: dict[str, Any]) -> None:

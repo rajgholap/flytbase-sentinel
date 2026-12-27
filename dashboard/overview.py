@@ -73,8 +73,17 @@ def render_overview(
         )
         if on_seed_callback is not None:
             if st.button("⚡ Load Demo Data — Seed All 12 Scenarios (134 Frames)", type="primary"):
-                on_seed_callback()
-                st.success("Seeded 12 synthetic scenarios through LangGraph.")
+                seeded_count, seed_errors = on_seed_callback()
+                if seed_errors:
+                    st.session_state["_seed_feedback"] = (
+                        "warning",
+                        f"Seeded {seeded_count}/12 scenarios. Errors: {'; '.join(seed_errors[:3])}",
+                    )
+                else:
+                    st.session_state["_seed_feedback"] = (
+                        "success",
+                        f"Seeded all {seeded_count}/12 synthetic scenarios (134 frames) through LangGraph.",
+                    )
                 st.rerun()
         return
 
