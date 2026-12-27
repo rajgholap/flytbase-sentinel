@@ -46,12 +46,12 @@ def _styles():
             leading=19, textColor=CYAN, spaceAfter=18,
         ),
         "h1": ParagraphStyle(
-            "H1", parent=base["Heading1"], fontName="Helvetica-Bold", fontSize=14.5,
-            leading=18, textColor=NAVY, spaceBefore=12, spaceAfter=5,
+            "H1", parent=base["Heading1"], fontName="Helvetica-Bold", fontSize=13.5,
+            leading=16.5, textColor=NAVY, spaceBefore=8, spaceAfter=3.5,
         ),
         "h2": ParagraphStyle(
-            "H2", parent=base["Heading2"], fontName="Helvetica-Bold", fontSize=11,
-            leading=14.5, textColor=SLATE, spaceBefore=8, spaceAfter=3,
+            "H2", parent=base["Heading2"], fontName="Helvetica-Bold", fontSize=10.2,
+            leading=13, textColor=SLATE, spaceBefore=6, spaceAfter=2,
         ),
         "body": ParagraphStyle(
             "Body", parent=base["Normal"], fontName="Helvetica", fontSize=9.0,
@@ -89,8 +89,8 @@ def _styled_table(data: list[list[str]], col_widths=None) -> Table:
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
-                ("TOPPADDING", (0, 0), (-1, -1), 3.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
+                ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
             ]
         )
     )
@@ -204,9 +204,9 @@ def build_pdf() -> Path:
                 ["Core Stack", "Python 3.11+ (3.10.6 tested locally), Streamlit, LangGraph, OpenCV, YOLO11n + ByteTrack, SQLAlchemy, Plotly"],
                 ["Database Layer", "Neon PostgreSQL primary (SSL pooled, cold-start retries) + local SQLite fallback"],
                 ["AI Reasoning", "Built-in deterministic Python (default, zero API keys). Optional Gemini, OpenAI, Anthropic"],
-                ["Automated Tests", "38 / 38 Pytest tests PASSED (zero API keys required; external providers & web search mocked)"],
-                ["Rubric Alignment", "Alerts + Recommendations + Evidence Thumbnails, One-Sentence Summary, Activity Log, Smart DB/Web Q&A, Scalability + Cost Math"],
-                ["Deployment Status", "Prepared for Streamlit Community Cloud + Neon PostgreSQL (manual steps in docs/deployment_guide.md; no live URL claimed until deployed)"],
+                ["Automated Tests", "39 / 39 Pytest tests PASSED (zero API keys required; external providers & web search mocked)"],
+                ["Rubric Alignment", "Alerts + Recommendations + Evidence Thumbnails, One-Sentence Summary, Activity Log, Smart DB/Web Q&amp;A, Scalability + Cost Math"],
+                ["Live Deployment", "LIVE — https://flytbase-sentinel-fr9gsggkyzaxf3rbapbxjw.streamlit.app/ (Streamlit Cloud + Neon PostgreSQL SSL pooled)"],
             ],
             col_widths=[1.65 * inch, 5.25 * inch],
         )
@@ -215,7 +215,7 @@ def build_pdf() -> Path:
     story.append(
         Paragraph(
             "<b>Submission Checklist (3 Required Public Links):</b><br/>"
-            "1. Deployed Streamlit app URL (complete via docs/deployment_guide.md)<br/>"
+            "1. Deployed Streamlit app URL: https://flytbase-sentinel-fr9gsggkyzaxf3rbapbxjw.streamlit.app/<br/>"
             "2. This PDF report shared via Drive (viewable by anyone with link)<br/>"
             "3. 5–8 min screen-recorded video walkthrough in your own voice (~80% demo / ~20% process — script in docs/demo_script.md)",
             styles["body"],
@@ -316,7 +316,7 @@ def build_pdf() -> Path:
     )
     _add_screenshot(
         story, SHOTS / "live_monitoring.png",
-        "Figure 2: Live Monitoring executing SCN04 sequentially with explicit SYNTHETIC SIMULATION HUD badge & grounded summary.",
+        "Figure 2: Live Monitoring rendering SCN07 (simulated smoke/fire plume) with explicit SYNTHETIC SIMULATION HUD badge & grounded telemetry.",
         styles, width_in=5.6, max_h_in=2.7,
     )
     story.append(PageBreak())
@@ -412,7 +412,7 @@ def build_pdf() -> Path:
     _add_screenshot(
         story, SHOTS / "experiments.png",
         "Figure 7: Interactive Experiments tab comparing independent frame-by-frame analysis vs. stateful contextual tracking.",
-        styles, width_in=5.2, max_h_in=2.4,
+        styles, width_in=4.8, max_h_in=2.15,
     )
 
     story.append(PageBreak())
@@ -422,11 +422,11 @@ def build_pdf() -> Path:
     story.append(Paragraph("Automated Test Suite (Pytest)", styles["h2"]))
     story.append(
         Paragraph(
-            "<b>38 / 38 Pytest tests PASSED</b> locally on Python 3.10.6 (zero API keys required). Covers synthetic dataset, aerial HUD renderer &amp; "
+            "<b>39 / 39 Pytest tests PASSED</b> locally on Python 3.10.6 (zero API keys required). Covers synthetic dataset, aerial HUD renderer &amp; "
             "playable WebM/GIF/MP4 builder, SQLite migrations/CRUD &amp; Neon SSL URL normalization, OpenCV image/MP4 extraction &amp; graceful YOLO11n failure, "
             "ByteTrack occlusion tolerance, all 6 security rules, explicit <b>midnight (00:00) alert</b>, <b>truck logged at Garage</b>, "
             "alert deduplication/cooldowns, mocked Gemini/OpenAI/Anthropic errors &amp; call caps, 13-node LangGraph execution, "
-            "<b>'What objects were in the video?'</b> query, <b>smart 2-tier DB vs. Web Search routing</b>, and <b>one-sentence summary</b> generation.",
+            "<b>'What objects were in the video?'</b> query, <b>smart 2-tier DB vs. Web Search routing</b>, <b>ReportLab session PDF generation</b>, and <b>one-sentence summary</b> generation.",
             styles["body"],
         )
     )
@@ -435,13 +435,15 @@ def build_pdf() -> Path:
     story.append(
         Paragraph(
             "AI coding assistance (Antigravity / Gemini) accelerated scaffolding, test authoring, and ReportLab PDF generation, "
-            "while human architectural review, automated experimentation, and browser QA caught and corrected <b>6 concrete defects</b>:<br/>"
+            "while human architectural review, automated experimentation, and live QA caught and corrected <b>8 concrete defects</b>:<br/>"
             "1. <b>SCN01 gate-exit false positive:</b> Experiment 2 exposed a false repeated-entry alert on normal vehicle exit → fixed EntityTracker to ignore direction='exit'.<br/>"
             "2. <b>SCN07 duplicate emergency alert:</b> Running EMERGENCY on a bystander frame emitted 2 alerts → scoped rule strictly to object_type='hazard'.<br/>"
             "3. <b>Streamlit secrets UI spam:</b> Calling st.secrets without a file rendered 24 red 'No secrets found' banners → guarded file existence check.<br/>"
             "4. <b>Cross-session frame_id collision:</b> Live Monitoring collided with seeded PKs and reported empty summaries → namespaced frame_id by session_id.<br/>"
             "5. <b>Windows filename sanitization:</b> Replaced ':' in namespaced temp storage keys.<br/>"
-            "6. <b>Rubric gap closure:</b> Audited against the FlytBase PDF brief and added operator recommendations, evidence thumbnails, one-sentence summary, Activity Log, Smart DB/Web Q&amp;A routing, Frame Explorer alert badges, demo data management, and midnight/truck tests.",
+            "6. <b>Rubric gap closure:</b> Audited against the FlytBase PDF brief and added operator recommendations, evidence thumbnails, one-sentence summary, Activity Log, Smart DB/Web Q&amp;A routing, Frame Explorer alert badges, demo data management, and midnight/truck tests.<br/>"
+            "7. <b>Streamlit Cloud libGL.so.1 crash:</b> Ultralytics pulled non-headless OpenCV missing libGL on Debian slim → added packages.txt (libgl1, libglib2.0-0).<br/>"
+            "8. <b>Neon remote seeding latency:</b> 12 scenarios issued 483 separate commits (~4 min @ ~500 ms RTT), stopping after SCN01 → added _ScenarioStagingRepo + atomic bulk_save_session_bundle() (14 total scopes / 12 write commits, ~7 s DB time, idempotent).",
             styles["body"],
         )
     )
@@ -460,7 +462,7 @@ def build_pdf() -> Path:
     story.append(Paragraph("8. Next Steps & Honest Limitations", styles["h1"]))
     story.append(
         Paragraph(
-            "• Deploy live to Streamlit Community Cloud + Neon PostgreSQL using docs/deployment_guide.md (no public URL claimed until deployed and tested).<br/>"
+            "• <b>Live deployment verified:</b> https://flytbase-sentinel-fr9gsggkyzaxf3rbapbxjw.streamlit.app/ (Neon PostgreSQL SSL pooled, 12 seeded scenarios / 134 frames persisted, zero errors).<br/>"
             "• Add fine-tuned smoke/fire/PPE hazard detection alongside YOLO11n COCO weights.<br/>"
             "• Integrate live RTSP/WebRTC drone feeds, MAVSDK telemetry, polygon geofencing, pgvector semantic frame search, and webhook incident dispatch.<br/>"
             "• Disclosed free-tier limits: ephemeral /tmp previews unless Supabase Storage is configured; shared CPU latency on large MP4 uploads.",
