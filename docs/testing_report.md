@@ -3,7 +3,7 @@
 Executed on **Python 3.10.6** with **pytest 9.1.1** (Windows). Zero external API credentials required; external providers and missing `ultralytics` package are mocked.
 
 - **Command:** `python -m pytest -v`
-- **Result:** **`38 passed`** (0 failed, 0 skipped, 0 errors)
+- **Result:** **`39 passed`** (0 failed, 0 skipped, 0 errors)
 
 ## Test Suites Executed
 
@@ -17,4 +17,4 @@ Executed on **Python 3.10.6** with **pytest 9.1.1** (Windows). Zero external API
 | `tests/test_alerts.py` | 1 | Supporting frame evidence, event+rule deduplication, cooldown enforcement & post-cooldown re-arm |
 | `tests/test_providers.py` | 5 | Built-in zero-key default, missing key checks (Gemini/OpenAI/Anthropic), mocked Gemini invalid key & timeout classification, mocked OpenAI connection switch, session call-limit enforcement |
 | `tests/test_graph.py` | 2 | Full 13-node LangGraph execution on `SCN04` (external AI bypassed in built-in mode) + mocked external AI invocation on sampled frame |
-| `tests/test_assistant.py` | 5 | Empty DB zero-fabrication grounding, seeded NL queries (incl. `"What objects were in the video?"`, tracking IDs, greetings, open alerts, stats), one-sentence summary helper, Experiments 1–3, **smart 2-tier DB vs. Web Search routing** (mocked DDG + toggle-off fallback) |
+| `tests/test_assistant.py` | 6 | Empty DB zero-fabrication grounding, seeded NL queries (incl. `"What objects were in the video?"`, tracking IDs, greetings, open alerts, stats), one-sentence summary helper, ReportLab session PDF incident report generation, Experiments 1–3, **smart 2-tier DB vs. Web Search routing** (mocked DDG + toggle-off fallback) |

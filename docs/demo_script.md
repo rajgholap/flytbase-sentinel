@@ -44,7 +44,7 @@
 
 ## PART B — YOUR ENGINEERING PROCESS (~20% | 5:30 – 6:50)
 
-- **Screen:** Show your initial architecture spec/prompt, IDE folder tree (`agents/`, `events/`, `vision/`, `database/`), terminal running `python -m pytest -v` (**35/35 passed**), and the PDF report architecture diagram.
+- **Screen:** Show your initial architecture spec/prompt, IDE folder tree (`agents/`, `events/`, `vision/`, `database/`), terminal running `python -m pytest -v` (**39/39 passed**), and the PDF report architecture diagram.
 - **Talk track:**
   - Walk through how you structured the problem into 12 phases **before** generating code: approved architecture doc → synthetic ground-truth first → database & migrations → vision → deterministic rule engine → LangGraph → optional providers → dashboard → QA.
   - Share **specific real bugs you caught and corrected**:
@@ -52,5 +52,7 @@
     2. `SCN07` bystander triggered duplicate `EMERGENCY` alert → scoped emergency rule strictly to `hazard` event.
     3. `st.secrets` threw 24 `"No secrets found"` red banners when no `secrets.toml` existed → guarded file lookup.
     4. Cross-session `frame_id` primary-key collision caused empty completion summaries → namespaced `frame_id` by `session_id`.
+    5. Live Streamlit Cloud `ImportError: libGL.so.1` from OpenCV/Ultralytics → added `packages.txt` (`libgl1`, `libglib2.0-0`).
+    6. Slow Neon PostgreSQL seeding (483 separate commits / ~4 min @ ~500 ms RTT) stopped after `SCN01` → added `_ScenarioStagingRepo` + atomic `bulk_save_session_bundle()` (12 commits / ~7 s DB time, idempotent).
   - Mention honestly which tools were new to you and what you learned while building and validating them (e.g., LangGraph conditional routing, ByteTrack, Neon scale-to-zero pooling).
   - Close with next steps (live RTSP/MAVLink, fine-tuned smoke/fire detector, `pgvector` hybrid memory).
