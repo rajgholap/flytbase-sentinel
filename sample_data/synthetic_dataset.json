@@ -1,0 +1,4650 @@
+{
+  "dataset_name": "FlytBase Sentinel Synthetic Monitoring Dataset",
+  "input_source": "synthetic",
+  "disclaimer": "All frames, telemetry, detections, and ground-truth events in this dataset are synthetically generated for deterministic testing and demonstration. They do not represent real-world video inference.",
+  "scenario_count": 12,
+  "total_frames": 134,
+  "scenarios": [
+    {
+      "scenario_id": "SCN01",
+      "name": "Normal Vehicle Entry and Exit",
+      "summary": "Standard authorized vehicle enters Main Gate, visits Parking Area, and exits without triggering alerts.",
+      "frame_count": 12,
+      "start_time": "2026-12-26T10:00:00",
+      "step_seconds": 5,
+      "ground_truth_events": [
+        {
+          "event_type": "VEHICLE_ENTRY",
+          "tracking_id": "VEH-001",
+          "location": "Main Gate",
+          "expected_alert_rule": null,
+          "expected_severity": "NONE"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN01-F001",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:00",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Clear perimeter view at Main Gate.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN01-F002",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:05",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Clear perimeter view at Main Gate.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN01-F003",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:10",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Sedan VEH-001 entering through Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-001",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                310,
+                233
+              ],
+              "attributes": {
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-001"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN01-F004",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:15",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Sedan VEH-001 entering through Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-001",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                256,
+                241
+              ],
+              "attributes": {
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-001"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN01-F005",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:20",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Sedan VEH-001 entering through Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-001",
+              "object_type": "car",
+              "confidence": 0.92,
+              "bounding_box": [
+                178,
+                191,
+                274,
+                249
+              ],
+              "attributes": {
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-001"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN01-F006",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:25",
+          "latitude": 18.52031,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Sedan VEH-001 moving across Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-001",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                292,
+                233
+              ],
+              "attributes": {
+                "direction": "transit"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-001"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN01-F007",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:30",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Sedan VEH-001 moving across Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-001",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                310,
+                241
+              ],
+              "attributes": {
+                "direction": "transit"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-001"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN01-F008",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:35",
+          "latitude": 18.52039,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Sedan VEH-001 moving across Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-001",
+              "object_type": "car",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                256,
+                249
+              ],
+              "attributes": {
+                "direction": "transit"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-001"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN01-F009",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:40",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Sedan VEH-001 departing through Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-001",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                274,
+                233
+              ],
+              "attributes": {
+                "direction": "exit"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-001"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN01-F010",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:45",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Sedan VEH-001 departing through Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-001",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                292,
+                241
+              ],
+              "attributes": {
+                "direction": "exit"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-001"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN01-F011",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:50",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Main Gate clear after vehicle exit.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.6,
+          "heading_deg": 165.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN01-F012",
+          "scenario_id": "SCN01",
+          "scenario_name": "Normal Vehicle Entry and Exit",
+          "timestamp": "2026-12-26T10:00:55",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Main Gate clear after vehicle exit.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.2,
+          "heading_deg": 180.0,
+          "speed_mps": 1.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN02",
+      "name": "Repeated Vehicle Entry",
+      "summary": "Same truck (VEH-RPT-01) enters Main Gate twice across the session, triggering repeated entry alert.",
+      "frame_count": 14,
+      "start_time": "2026-12-26T10:15:00",
+      "step_seconds": 8,
+      "ground_truth_events": [
+        {
+          "event_type": "REPEATED_VEHICLE_ENTRY",
+          "tracking_id": "VEH-RPT-01",
+          "location": "Main Gate",
+          "expected_alert_rule": "REPEATED_VEHICLE_ENTRY",
+          "expected_severity": "MEDIUM"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN02-F001",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:15:00",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Delivery truck VEH-RPT-01 entering Main Gate (visit 1).",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                274,
+                241
+              ],
+              "attributes": {
+                "visit": 1,
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN02-F002",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:15:08",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Delivery truck VEH-RPT-01 entering Main Gate (visit 1).",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                292,
+                249
+              ],
+              "attributes": {
+                "visit": 1,
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN02-F003",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:15:16",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Delivery truck VEH-RPT-01 entering Main Gate (visit 1).",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                310,
+                233
+              ],
+              "attributes": {
+                "visit": 1,
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN02-F004",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:15:24",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Main Gate vacant; VEH-RPT-01 away from gate.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN02-F005",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:15:32",
+          "latitude": 18.52094,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Main Gate vacant; VEH-RPT-01 away from gate.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN02-F006",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:15:40",
+          "latitude": 18.52086,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Main Gate vacant; VEH-RPT-01 away from gate.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN02-F007",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:15:48",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Main Gate vacant; VEH-RPT-01 away from gate.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN02-F008",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:15:56",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Delivery truck VEH-RPT-01 returning through Main Gate (visit 2).",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                256,
+                249
+              ],
+              "attributes": {
+                "visit": 2,
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN02-F009",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:16:04",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Delivery truck VEH-RPT-01 returning through Main Gate (visit 2).",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                274,
+                233
+              ],
+              "attributes": {
+                "visit": 2,
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN02-F010",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:16:12",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Delivery truck VEH-RPT-01 returning through Main Gate (visit 2).",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                292,
+                241
+              ],
+              "attributes": {
+                "visit": 2,
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN02-F011",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:16:20",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Delivery truck VEH-RPT-01 returning through Main Gate (visit 2).",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                214,
+                191,
+                310,
+                249
+              ],
+              "attributes": {
+                "visit": 2,
+                "direction": "entry"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.6,
+          "heading_deg": 165.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN02-F012",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:16:28",
+          "latitude": 18.52031,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "VEH-RPT-01 parked in Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                160,
+                175,
+                256,
+                233
+              ],
+              "attributes": {
+                "direction": "parked"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.2,
+          "heading_deg": 180.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN02-F013",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:16:36",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "VEH-RPT-01 parked in Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                274,
+                241
+              ],
+              "attributes": {
+                "direction": "parked"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 86.8,
+          "heading_deg": 195.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN02-F014",
+          "scenario_id": "SCN02",
+          "scenario_name": "Repeated Vehicle Entry",
+          "timestamp": "2026-12-26T10:16:44",
+          "latitude": 18.52039,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "VEH-RPT-01 parked in Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-RPT-01",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                292,
+                249
+              ],
+              "attributes": {
+                "direction": "parked"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-RPT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 86.4,
+          "heading_deg": 210.0,
+          "speed_mps": 2.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN03",
+      "name": "Person Entering Property",
+      "summary": "Routine pedestrian entry progressing from Main Gate to Residential Building without loitering.",
+      "frame_count": 10,
+      "start_time": "2026-12-26T10:30:00",
+      "step_seconds": 5,
+      "ground_truth_events": [
+        {
+          "event_type": "PERSON_ENTRY",
+          "tracking_id": "PER-003",
+          "location": "Main Gate",
+          "expected_alert_rule": null,
+          "expected_severity": "NONE"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN03-F001",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:00",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-003 walking through Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-003",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                226,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-003"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN03-F002",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:05",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-003 walking through Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-003",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                244,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-003"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN03-F003",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:10",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-003 walking through Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-003",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                262,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-003"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN03-F004",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:15",
+          "latitude": 18.52035,
+          "longitude": 73.8575,
+          "altitude": 28.0,
+          "location": "Residential Building",
+          "description": "Person PER-003 walking toward Residential Building.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-003",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                208,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-003"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN03-F005",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:20",
+          "latitude": 18.52039,
+          "longitude": 73.85754,
+          "altitude": 28.0,
+          "location": "Residential Building",
+          "description": "Person PER-003 walking toward Residential Building.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-003",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                178,
+                191,
+                226,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-003"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN03-F006",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:25",
+          "latitude": 18.52031,
+          "longitude": 73.85746,
+          "altitude": 28.0,
+          "location": "Residential Building",
+          "description": "Person PER-003 walking toward Residential Building.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-003",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                244,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-003"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN03-F007",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:30",
+          "latitude": 18.52035,
+          "longitude": 73.8575,
+          "altitude": 28.0,
+          "location": "Residential Building",
+          "description": "Person PER-003 walking toward Residential Building.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-003",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                262,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-003"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN03-F008",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:35",
+          "latitude": 18.52039,
+          "longitude": 73.85754,
+          "altitude": 28.0,
+          "location": "Residential Building",
+          "description": "Walkway clear outside Residential Building.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN03-F009",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:40",
+          "latitude": 18.52031,
+          "longitude": 73.85746,
+          "altitude": 28.0,
+          "location": "Residential Building",
+          "description": "Walkway clear outside Residential Building.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN03-F010",
+          "scenario_id": "SCN03",
+          "scenario_name": "Person Entering Property",
+          "timestamp": "2026-12-26T10:30:45",
+          "latitude": 18.52035,
+          "longitude": 73.8575,
+          "altitude": 28.0,
+          "location": "Residential Building",
+          "description": "Walkway clear outside Residential Building.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN04",
+      "name": "Person Loitering Near Main Gate",
+      "summary": "Person remains near Main Gate for 50 seconds, exceeding the 30-second loitering threshold.",
+      "frame_count": 12,
+      "start_time": "2026-12-26T11:00:00",
+      "step_seconds": 5,
+      "ground_truth_events": [
+        {
+          "event_type": "LOITERING",
+          "tracking_id": "PER-LOIT-01",
+          "location": "Main Gate",
+          "expected_alert_rule": "LOITERING",
+          "expected_severity": "HIGH"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN04-F001",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:00",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 0s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                226,
+                275
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN04-F002",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:05",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 5s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                244,
+                283
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN04-F003",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:10",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 10s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                262,
+                267
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN04-F004",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:15",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 15s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                208,
+                275
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN04-F005",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:20",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 20s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                178,
+                191,
+                226,
+                283
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN04-F006",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:25",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 25s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                244,
+                267
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN04-F007",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:30",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 30s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                262,
+                275
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN04-F008",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:35",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 35s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                208,
+                283
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN04-F009",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:40",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 40s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                226,
+                267
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN04-F010",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:45",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 45s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                244,
+                275
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN04-F011",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:50",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 standing near Main Gate (elapsed 50s).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-LOIT-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                214,
+                191,
+                262,
+                283
+              ],
+              "attributes": {
+                "posture": "stationary"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-LOIT-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.6,
+          "heading_deg": 165.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN04-F012",
+          "scenario_id": "SCN04",
+          "scenario_name": "Person Loitering Near Main Gate",
+          "timestamp": "2026-12-26T11:00:55",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-LOIT-01 moved away from Main Gate.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.2,
+          "heading_deg": 180.0,
+          "speed_mps": 1.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN05",
+      "name": "Person Entering Restricted Zone",
+      "summary": "Unauthorized daytime entry into the Restricted Zone triggering HIGH severity alert.",
+      "frame_count": 10,
+      "start_time": "2026-12-26T12:00:00",
+      "step_seconds": 5,
+      "ground_truth_events": [
+        {
+          "event_type": "RESTRICTED_ZONE_ACCESS",
+          "tracking_id": "PER-RZ-01",
+          "location": "Restricted Zone",
+          "expected_alert_rule": "RESTRICTED_ZONE_ACCESS",
+          "expected_severity": "HIGH"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN05-F001",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:00",
+          "latitude": 18.52035,
+          "longitude": 73.85685,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Person PER-RZ-01 walking adjacent to Restricted Zone perimeter.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-RZ-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                226,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-RZ-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN05-F002",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:05",
+          "latitude": 18.52039,
+          "longitude": 73.85689,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Person PER-RZ-01 walking adjacent to Restricted Zone perimeter.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-RZ-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                244,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-RZ-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN05-F003",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:10",
+          "latitude": 18.52086,
+          "longitude": 73.85716,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-RZ-01 detected inside Restricted Zone (daytime).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-RZ-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                262,
+                267
+              ],
+              "attributes": {
+                "zone_violation": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-RZ-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN05-F004",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:15",
+          "latitude": 18.5209,
+          "longitude": 73.8572,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-RZ-01 detected inside Restricted Zone (daytime).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-RZ-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                208,
+                275
+              ],
+              "attributes": {
+                "zone_violation": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-RZ-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN05-F005",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:20",
+          "latitude": 18.52094,
+          "longitude": 73.85724,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-RZ-01 detected inside Restricted Zone (daytime).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-RZ-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                178,
+                191,
+                226,
+                283
+              ],
+              "attributes": {
+                "zone_violation": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-RZ-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN05-F006",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:25",
+          "latitude": 18.52086,
+          "longitude": 73.85716,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-RZ-01 detected inside Restricted Zone (daytime).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-RZ-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                244,
+                267
+              ],
+              "attributes": {
+                "zone_violation": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-RZ-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN05-F007",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:30",
+          "latitude": 18.5209,
+          "longitude": 73.8572,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-RZ-01 detected inside Restricted Zone (daytime).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-RZ-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                262,
+                275
+              ],
+              "attributes": {
+                "zone_violation": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-RZ-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN05-F008",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:35",
+          "latitude": 18.52094,
+          "longitude": 73.85724,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-RZ-01 detected inside Restricted Zone (daytime).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-RZ-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                208,
+                283
+              ],
+              "attributes": {
+                "zone_violation": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-RZ-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN05-F009",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:40",
+          "latitude": 18.52086,
+          "longitude": 73.85716,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Restricted Zone empty after patrol pass.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN05-F010",
+          "scenario_id": "SCN05",
+          "scenario_name": "Person Entering Restricted Zone",
+          "timestamp": "2026-12-26T12:00:45",
+          "latitude": 18.5209,
+          "longitude": 73.8572,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Restricted Zone empty after patrol pass.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN06",
+      "name": "After-Hours Intrusion",
+      "summary": "Person detected inside Restricted Zone at 23:15 (within 22:00-06:00 window), triggering CRITICAL alert.",
+      "frame_count": 12,
+      "start_time": "2026-12-26T23:15:00",
+      "step_seconds": 5,
+      "ground_truth_events": [
+        {
+          "event_type": "AFTER_HOURS_INTRUSION",
+          "tracking_id": "PER-INTR-01",
+          "location": "Restricted Zone",
+          "expected_alert_rule": "AFTER_HOURS_INTRUSION",
+          "expected_severity": "CRITICAL"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN06-F001",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:00",
+          "latitude": 18.5209,
+          "longitude": 73.8572,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Night patrol over empty Restricted Zone.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN06-F002",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:05",
+          "latitude": 18.52094,
+          "longitude": 73.85724,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Night patrol over empty Restricted Zone.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN06-F003",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:10",
+          "latitude": 18.52086,
+          "longitude": 73.85716,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-INTR-01 trespassing in Restricted Zone after hours (23:15).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-INTR-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                262,
+                267
+              ],
+              "attributes": {
+                "after_hours": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-INTR-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN06-F004",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:15",
+          "latitude": 18.5209,
+          "longitude": 73.8572,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-INTR-01 trespassing in Restricted Zone after hours (23:15).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-INTR-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                208,
+                275
+              ],
+              "attributes": {
+                "after_hours": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-INTR-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN06-F005",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:20",
+          "latitude": 18.52094,
+          "longitude": 73.85724,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-INTR-01 trespassing in Restricted Zone after hours (23:15).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-INTR-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                178,
+                191,
+                226,
+                283
+              ],
+              "attributes": {
+                "after_hours": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-INTR-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN06-F006",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:25",
+          "latitude": 18.52086,
+          "longitude": 73.85716,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-INTR-01 trespassing in Restricted Zone after hours (23:15).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-INTR-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                244,
+                267
+              ],
+              "attributes": {
+                "after_hours": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-INTR-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN06-F007",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:30",
+          "latitude": 18.5209,
+          "longitude": 73.8572,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-INTR-01 trespassing in Restricted Zone after hours (23:15).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-INTR-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                262,
+                275
+              ],
+              "attributes": {
+                "after_hours": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-INTR-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN06-F008",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:35",
+          "latitude": 18.52094,
+          "longitude": 73.85724,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-INTR-01 trespassing in Restricted Zone after hours (23:15).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-INTR-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                208,
+                283
+              ],
+              "attributes": {
+                "after_hours": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-INTR-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN06-F009",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:40",
+          "latitude": 18.52086,
+          "longitude": 73.85716,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Person PER-INTR-01 trespassing in Restricted Zone after hours (23:15).",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-INTR-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                226,
+                267
+              ],
+              "attributes": {
+                "after_hours": true
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-INTR-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN06-F010",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:45",
+          "latitude": 18.5209,
+          "longitude": 73.8572,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Intruder cleared from Restricted Zone frame.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN06-F011",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:50",
+          "latitude": 18.52094,
+          "longitude": 73.85724,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Intruder cleared from Restricted Zone frame.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.6,
+          "heading_deg": 165.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN06-F012",
+          "scenario_id": "SCN06",
+          "scenario_name": "After-Hours Intrusion",
+          "timestamp": "2026-12-26T23:15:55",
+          "latitude": 18.52086,
+          "longitude": 73.85716,
+          "altitude": 28.0,
+          "location": "Restricted Zone",
+          "description": "Intruder cleared from Restricted Zone frame.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.2,
+          "heading_deg": 180.0,
+          "speed_mps": 1.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN07",
+      "name": "Simulated Smoke and Fire Emergency",
+      "summary": "Explicitly simulated smoke/fire hazard near Warehouse triggering CRITICAL emergency alert.",
+      "frame_count": 10,
+      "start_time": "2026-12-26T13:00:00",
+      "step_seconds": 5,
+      "ground_truth_events": [
+        {
+          "event_type": "EMERGENCY",
+          "tracking_id": "HAZ-SMK-01",
+          "location": "Warehouse",
+          "expected_alert_rule": "EMERGENCY",
+          "expected_severity": "CRITICAL"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN07-F001",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:00",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Routine aerial inspection of Warehouse roof.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN07-F002",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:05",
+          "latitude": 18.52094,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Routine aerial inspection of Warehouse roof.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN07-F003",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:10",
+          "latitude": 18.52086,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Simulated dense smoke plume and fire hazard indicator near Warehouse loading bay.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": true,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN07-F004",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:15",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Simulated dense smoke plume and fire hazard indicator near Warehouse loading bay.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": true,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN07-F005",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:20",
+          "latitude": 18.52094,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Simulated dense smoke plume and fire hazard indicator near Warehouse loading bay.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-EMG-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                178,
+                191,
+                226,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-EMG-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": true,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN07-F006",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:25",
+          "latitude": 18.52086,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Simulated dense smoke plume and fire hazard indicator near Warehouse loading bay.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-EMG-01",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                244,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-EMG-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": true,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN07-F007",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:30",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Simulated dense smoke plume and fire hazard indicator near Warehouse loading bay.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-EMG-01",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                262,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-EMG-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": true,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN07-F008",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:35",
+          "latitude": 18.52094,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Simulated dense smoke plume and fire hazard indicator near Warehouse loading bay.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-EMG-01",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                208,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-EMG-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": true,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN07-F009",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:40",
+          "latitude": 18.52086,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Emergency responders monitoring Warehouse perimeter.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-EMG-01",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                274,
+                233
+              ],
+              "attributes": {
+                "role": "response"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-EMG-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN07-F010",
+          "scenario_id": "SCN07",
+          "scenario_name": "Simulated Smoke and Fire Emergency",
+          "timestamp": "2026-12-26T13:00:45",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Emergency responders monitoring Warehouse perimeter.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-EMG-01",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                292,
+                241
+              ],
+              "attributes": {
+                "role": "response"
+              }
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-EMG-01"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN08",
+      "name": "Normal Pedestrian Movement",
+      "summary": "Routine pedestrian movement across Parking Area and Garage; zero alerts expected.",
+      "frame_count": 10,
+      "start_time": "2026-12-26T14:00:00",
+      "step_seconds": 5,
+      "ground_truth_events": [],
+      "frames": [
+        {
+          "frame_id": "SCN08-F001",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:00",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Pedestrian PER-PED-08 walking steadily through Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                226,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN08-F002",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:05",
+          "latitude": 18.52039,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Pedestrian PER-PED-08 walking steadily through Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                244,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN08-F003",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:10",
+          "latitude": 18.52031,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Pedestrian PER-PED-08 walking steadily through Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                262,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN08-F004",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:15",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Pedestrian PER-PED-08 walking steadily through Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                208,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN08-F005",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:20",
+          "latitude": 18.52039,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Pedestrian PER-PED-08 walking steadily through Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                178,
+                191,
+                226,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN08-F006",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:25",
+          "latitude": 18.52031,
+          "longitude": 73.85681,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Pedestrian PER-PED-08 walking steadily through Garage.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                244,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN08-F007",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:30",
+          "latitude": 18.52035,
+          "longitude": 73.85685,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Pedestrian PER-PED-08 walking steadily through Garage.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                262,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN08-F008",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:35",
+          "latitude": 18.52039,
+          "longitude": 73.85689,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Pedestrian PER-PED-08 walking steadily through Garage.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                208,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN08-F009",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:40",
+          "latitude": 18.52031,
+          "longitude": 73.85681,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Pedestrian PER-PED-08 walking steadily through Garage.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                226,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN08-F010",
+          "scenario_id": "SCN08",
+          "scenario_name": "Normal Pedestrian Movement",
+          "timestamp": "2026-12-26T14:00:45",
+          "latitude": 18.52035,
+          "longitude": 73.85685,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Pedestrian PER-PED-08 walking steadily through Garage.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-PED-08",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                244,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-PED-08"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN09",
+      "name": "Multiple Vehicle Entry",
+      "summary": "Concurrent convoy of car, truck, and motorcycle entering compound; verifies multi-entity tracking.",
+      "frame_count": 12,
+      "start_time": "2026-12-26T15:00:00",
+      "step_seconds": 5,
+      "ground_truth_events": [
+        {
+          "event_type": "VEHICLE_ENTRY",
+          "tracking_id": "VEH-M01",
+          "location": "Main Gate",
+          "expected_alert_rule": null,
+          "expected_severity": "NONE"
+        },
+        {
+          "event_type": "VEHICLE_ENTRY",
+          "tracking_id": "VEH-M02",
+          "location": "Main Gate",
+          "expected_alert_rule": null,
+          "expected_severity": "NONE"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN09-F001",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:00",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Two vehicles entering Main Gate together.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                274,
+                241
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M02",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                318,
+                218,
+                414,
+                276
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M02"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN09-F002",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:05",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Two vehicles entering Main Gate together.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                292,
+                249
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M02",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                336,
+                226,
+                432,
+                284
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M02"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN09-F003",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:10",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Two vehicles entering Main Gate together.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                310,
+                233
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M02",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                354,
+                210,
+                450,
+                268
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M02"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN09-F004",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:15",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Three vehicles maneuvering in Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                256,
+                241
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M02",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                300,
+                218,
+                396,
+                276
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.93,
+              "bounding_box": [
+                440,
+                183,
+                488,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M02",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN09-F005",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:20",
+          "latitude": 18.52039,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Three vehicles maneuvering in Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.92,
+              "bounding_box": [
+                178,
+                191,
+                274,
+                249
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M02",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                318,
+                226,
+                414,
+                284
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.92,
+              "bounding_box": [
+                458,
+                191,
+                506,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M02",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN09-F006",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:25",
+          "latitude": 18.52031,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Three vehicles maneuvering in Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                292,
+                233
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M02",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                336,
+                210,
+                432,
+                268
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.94,
+              "bounding_box": [
+                476,
+                175,
+                524,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M02",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN09-F007",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:30",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Three vehicles maneuvering in Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                310,
+                241
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M02",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                354,
+                218,
+                450,
+                276
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.93,
+              "bounding_box": [
+                494,
+                183,
+                542,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M02",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN09-F008",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:35",
+          "latitude": 18.52039,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Three vehicles maneuvering in Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                256,
+                249
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M02",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                300,
+                226,
+                396,
+                284
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.92,
+              "bounding_box": [
+                440,
+                191,
+                488,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M02",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN09-F009",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:40",
+          "latitude": 18.52031,
+          "longitude": 73.85681,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Vehicles arriving at Garage bay.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                274,
+                233
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.94,
+              "bounding_box": [
+                318,
+                210,
+                366,
+                302
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN09-F010",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:45",
+          "latitude": 18.52035,
+          "longitude": 73.85685,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Vehicles arriving at Garage bay.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                292,
+                241
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.93,
+              "bounding_box": [
+                336,
+                218,
+                384,
+                310
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN09-F011",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:50",
+          "latitude": 18.52039,
+          "longitude": 73.85689,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Vehicles arriving at Garage bay.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.92,
+              "bounding_box": [
+                214,
+                191,
+                310,
+                249
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.92,
+              "bounding_box": [
+                354,
+                226,
+                402,
+                318
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.6,
+          "heading_deg": 165.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN09-F012",
+          "scenario_id": "SCN09",
+          "scenario_name": "Multiple Vehicle Entry",
+          "timestamp": "2026-12-26T15:00:55",
+          "latitude": 18.52031,
+          "longitude": 73.85681,
+          "altitude": 28.0,
+          "location": "Garage",
+          "description": "Vehicles arriving at Garage bay.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-M01",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                160,
+                175,
+                256,
+                233
+              ],
+              "attributes": {}
+            },
+            {
+              "tracking_id": "VEH-M03",
+              "object_type": "motorcycle",
+              "confidence": 0.94,
+              "bounding_box": [
+                300,
+                210,
+                348,
+                302
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-M01",
+            "VEH-M03"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.2,
+          "heading_deg": 180.0,
+          "speed_mps": 1.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN10",
+      "name": "Invalid Telemetry Handling",
+      "summary": "Injects negative altitude, out-of-range latitude, and missing zone packets to test validation resilience.",
+      "frame_count": 10,
+      "start_time": "2026-12-26T16:00:00",
+      "step_seconds": 5,
+      "ground_truth_events": [],
+      "frames": [
+        {
+          "frame_id": "SCN10-F001",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:00",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Valid telemetry patrol over Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-T10",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                274,
+                241
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-T10"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN10-F002",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:05",
+          "latitude": 18.52039,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Valid telemetry patrol over Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-T10",
+              "object_type": "car",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                292,
+                249
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-T10"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN10-F003",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:10",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": -15.0,
+          "location": "Main Gate",
+          "description": "Corrupted telemetry: negative drone altitude.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN10-F004",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:15",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Valid telemetry patrol over Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-T10",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                256,
+                241
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-T10"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN10-F005",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:20",
+          "latitude": 192.4,
+          "longitude": 73.8565,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Corrupted telemetry: latitude out of WGS84 bounds.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN10-F006",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:25",
+          "latitude": 18.52031,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Valid telemetry patrol over Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-T10",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                292,
+                233
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-T10"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN10-F007",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:30",
+          "latitude": null,
+          "longitude": null,
+          "altitude": 25.0,
+          "location": null,
+          "description": "Corrupted telemetry: missing zone label and GPS coordinates.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN10-F008",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:35",
+          "latitude": 18.52039,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Valid telemetry patrol over Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-T10",
+              "object_type": "car",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                256,
+                249
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-T10"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN10-F009",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:40",
+          "latitude": 18.52031,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Valid telemetry patrol over Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-T10",
+              "object_type": "car",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                274,
+                233
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-T10"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN10-F010",
+          "scenario_id": "SCN10",
+          "scenario_name": "Invalid Telemetry Handling",
+          "timestamp": "2026-12-26T16:00:45",
+          "latitude": 18.52035,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Parking Area",
+          "description": "Valid telemetry patrol over Parking Area.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-T10",
+              "object_type": "car",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                292,
+                241
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-T10"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN11",
+      "name": "Missing Frame Sequence",
+      "summary": "Simulates dropped video frames mid-sequence; verifies gap tolerance and warning logging.",
+      "frame_count": 10,
+      "start_time": "2026-12-26T17:00:00",
+      "step_seconds": 5,
+      "ground_truth_events": [
+        {
+          "event_type": "VEHICLE_ACTIVITY",
+          "tracking_id": "VEH-MF-11",
+          "location": "Warehouse",
+          "expected_alert_rule": null,
+          "expected_severity": "NONE"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN11-F001",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:00",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Warehouse monitoring frame with truck VEH-MF-11.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-MF-11",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                274,
+                241
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-MF-11"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN11-F002",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:05",
+          "latitude": 18.52094,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Warehouse monitoring frame with truck VEH-MF-11.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-MF-11",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                292,
+                249
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-MF-11"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN11-F003",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:10",
+          "latitude": 18.52086,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Warehouse monitoring frame with truck VEH-MF-11.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-MF-11",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                310,
+                233
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-MF-11"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN11-F004",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:15",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Frame dropped due to simulated telemetry link interruption.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": true,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN11-F005",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:20",
+          "latitude": 18.52094,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Frame dropped due to simulated telemetry link interruption.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": true,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN11-F006",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:25",
+          "latitude": 18.52086,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Warehouse monitoring frame with truck VEH-MF-11.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-MF-11",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                196,
+                175,
+                292,
+                233
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-MF-11"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN11-F007",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:30",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Warehouse monitoring frame with truck VEH-MF-11.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-MF-11",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                310,
+                241
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-MF-11"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN11-F008",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:35",
+          "latitude": 18.52094,
+          "longitude": 73.85619,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Warehouse monitoring frame with truck VEH-MF-11.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-MF-11",
+              "object_type": "truck",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                256,
+                249
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-MF-11"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN11-F009",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:40",
+          "latitude": 18.52086,
+          "longitude": 73.85611,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Warehouse monitoring frame with truck VEH-MF-11.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-MF-11",
+              "object_type": "truck",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                274,
+                233
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-MF-11"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN11-F010",
+          "scenario_id": "SCN11",
+          "scenario_name": "Missing Frame Sequence",
+          "timestamp": "2026-12-26T17:00:45",
+          "latitude": 18.5209,
+          "longitude": 73.85615,
+          "altitude": 28.0,
+          "location": "Warehouse",
+          "description": "Warehouse monitoring frame with truck VEH-MF-11.",
+          "expected_objects": [
+            {
+              "tracking_id": "VEH-MF-11",
+              "object_type": "truck",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                292,
+                241
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "VEH-MF-11"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        }
+      ]
+    },
+    {
+      "scenario_id": "SCN12",
+      "name": "Temporary Occlusion and Reappearance",
+      "summary": "Person disappears behind pillar for 8 seconds (<= max_gap_seconds) and reappears; consolidated into one event.",
+      "frame_count": 12,
+      "start_time": "2026-12-26T18:00:00",
+      "step_seconds": 4,
+      "ground_truth_events": [
+        {
+          "event_type": "LOITERING",
+          "tracking_id": "PER-OCC-12",
+          "location": "Main Gate",
+          "expected_alert_rule": "LOITERING",
+          "expected_severity": "HIGH"
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "SCN12-F001",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:00",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                178,
+                183,
+                226,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.6,
+          "heading_deg": 15.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN12-F002",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:04",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                196,
+                191,
+                244,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 91.2,
+          "heading_deg": 30.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN12-F003",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:08",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                214,
+                175,
+                262,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.8,
+          "heading_deg": 45.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN12-F004",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:12",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                160,
+                183,
+                208,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.4,
+          "heading_deg": 60.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN12-F005",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:16",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 temporarily occluded behind gate pillar.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 90.0,
+          "heading_deg": 75.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN12-F006",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:20",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 temporarily occluded behind gate pillar.",
+          "expected_objects": [],
+          "synthetic_entity_ids": [],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.6,
+          "heading_deg": 90.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN12-F007",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:24",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                214,
+                183,
+                262,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 89.2,
+          "heading_deg": 105.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN12-F008",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:28",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                160,
+                191,
+                208,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.8,
+          "heading_deg": 120.0,
+          "speed_mps": 1.8
+        },
+        {
+          "frame_id": "SCN12-F009",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:32",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                178,
+                175,
+                226,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.4,
+          "heading_deg": 135.0,
+          "speed_mps": 2.3
+        },
+        {
+          "frame_id": "SCN12-F010",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:36",
+          "latitude": 18.51985,
+          "longitude": 73.8567,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.93,
+              "bounding_box": [
+                196,
+                183,
+                244,
+                275
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 88.0,
+          "heading_deg": 150.0,
+          "speed_mps": 2.8
+        },
+        {
+          "frame_id": "SCN12-F011",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:40",
+          "latitude": 18.51989,
+          "longitude": 73.85674,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.92,
+              "bounding_box": [
+                214,
+                191,
+                262,
+                283
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.6,
+          "heading_deg": 165.0,
+          "speed_mps": 3.3
+        },
+        {
+          "frame_id": "SCN12-F012",
+          "scenario_id": "SCN12",
+          "scenario_name": "Temporary Occlusion and Reappearance",
+          "timestamp": "2026-12-26T18:00:44",
+          "latitude": 18.51981,
+          "longitude": 73.85666,
+          "altitude": 28.0,
+          "location": "Main Gate",
+          "description": "Person PER-OCC-12 visible near Main Gate.",
+          "expected_objects": [
+            {
+              "tracking_id": "PER-OCC-12",
+              "object_type": "person",
+              "confidence": 0.94,
+              "bounding_box": [
+                160,
+                175,
+                208,
+                267
+              ],
+              "attributes": {}
+            }
+          ],
+          "synthetic_entity_ids": [
+            "PER-OCC-12"
+          ],
+          "is_missing": false,
+          "emergency_flag": false,
+          "input_source": "synthetic",
+          "battery_pct": 87.2,
+          "heading_deg": 180.0,
+          "speed_mps": 1.8
+        }
+      ]
+    }
+  ]
+}

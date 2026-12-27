@@ -1,0 +1,35 @@
+# Core UI & Visualization
+streamlit>=1.39.0
+plotly>=5.24.0
+pandas>=2.2.0
+numpy>=1.26.0
+pillow>=10.4.0
+
+# Agent Orchestration & Schemas
+langgraph>=0.2.50
+langchain-core>=0.3.0
+pydantic>=2.9.0
+pydantic-settings>=2.5.0
+PyYAML>=6.0.2
+
+# Database (Neon PostgreSQL + SQLite fallback)
+SQLAlchemy>=2.0.35
+psycopg2-binary>=2.9.9
+
+# Computer Vision & Tracking (CPU deployment)
+opencv-python-headless>=4.10.0
+ultralytics>=8.3.0
+lapx>=0.5.9
+
+# Optional External AI Providers (never mandatory)
+google-genai>=1.0.0
+openai>=1.50.0
+anthropic>=0.40.0
+
+# Optional HTTP / Web Search / Supabase Storage & PDF Reporting
+requests>=2.32.0
+ddgs>=9.0.0
+reportlab>=4.2.0
+
+# Testing
+pytest>=8.3.0

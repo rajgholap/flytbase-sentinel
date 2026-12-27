@@ -1,0 +1,207 @@
+﻿{
+  "disclaimer": "Synthetic benchmark metrics computed against deterministic ground-truth scenarios (12 scenarios, 134 frames). These do NOT represent real-world production CV accuracy.",
+  "experiment_1": {
+    "name": "Experiment 1: Independent Frame Analysis vs Cross-Frame Contextual Tracking",
+    "independent_frame": {
+      "events_emitted": 127,
+      "alerts_emitted": 19,
+      "processing_ms": 0.17,
+      "detects_loitering": false,
+      "detects_repeated_entry": false
+    },
+    "contextual_tracking": {
+      "events_emitted": 26,
+      "alerts_emitted": 6,
+      "processing_ms": 12.5,
+      "detects_loitering": true,
+      "detects_repeated_entry": true
+    },
+    "event_reduction_pct": 79.5,
+    "alert_reduction_pct": 68.4
+  },
+  "experiment_2": {
+    "name": "Experiment 2: Raw Detection Count vs Consolidated Event Count",
+    "total_raw_detections": 121,
+    "total_consolidated_events": 26,
+    "consolidation_reduction_pct": 78.5,
+    "by_scenario": [
+      {
+        "scenario_id": "SCN01",
+        "scenario_name": "Normal Vehicle Entry and Exit",
+        "frames": 12,
+        "raw_detections": 8,
+        "consolidated_events": 2,
+        "alerts": 0,
+        "compression_ratio": 4.0
+      },
+      {
+        "scenario_id": "SCN02",
+        "scenario_name": "Repeated Vehicle Entry",
+        "frames": 14,
+        "raw_detections": 10,
+        "consolidated_events": 3,
+        "alerts": 1,
+        "compression_ratio": 3.33
+      },
+      {
+        "scenario_id": "SCN03",
+        "scenario_name": "Person Entering Property",
+        "frames": 10,
+        "raw_detections": 7,
+        "consolidated_events": 2,
+        "alerts": 0,
+        "compression_ratio": 3.5
+      },
+      {
+        "scenario_id": "SCN04",
+        "scenario_name": "Person Loitering Near Main Gate",
+        "frames": 12,
+        "raw_detections": 11,
+        "consolidated_events": 1,
+        "alerts": 1,
+        "compression_ratio": 11.0
+      },
+      {
+        "scenario_id": "SCN05",
+        "scenario_name": "Person Entering Restricted Zone",
+        "frames": 10,
+        "raw_detections": 8,
+        "consolidated_events": 2,
+        "alerts": 1,
+        "compression_ratio": 4.0
+      },
+      {
+        "scenario_id": "SCN06",
+        "scenario_name": "After-Hours Intrusion",
+        "frames": 12,
+        "raw_detections": 7,
+        "consolidated_events": 1,
+        "alerts": 1,
+        "compression_ratio": 7.0
+      },
+      {
+        "scenario_id": "SCN07",
+        "scenario_name": "Simulated Smoke and Fire Emergency",
+        "frames": 10,
+        "raw_detections": 6,
+        "consolidated_events": 3,
+        "alerts": 1,
+        "compression_ratio": 2.0
+      },
+      {
+        "scenario_id": "SCN08",
+        "scenario_name": "Normal Pedestrian Movement",
+        "frames": 10,
+        "raw_detections": 10,
+        "consolidated_events": 2,
+        "alerts": 0,
+        "compression_ratio": 5.0
+      },
+      {
+        "scenario_id": "SCN09",
+        "scenario_name": "Multiple Vehicle Entry",
+        "frames": 12,
+        "raw_detections": 29,
+        "consolidated_events": 7,
+        "alerts": 0,
+        "compression_ratio": 4.14
+      },
+      {
+        "scenario_id": "SCN10",
+        "scenario_name": "Invalid Telemetry Handling",
+        "frames": 10,
+        "raw_detections": 7,
+        "consolidated_events": 1,
+        "alerts": 0,
+        "compression_ratio": 7.0
+      },
+      {
+        "scenario_id": "SCN11",
+        "scenario_name": "Missing Frame Sequence",
+        "frames": 10,
+        "raw_detections": 8,
+        "consolidated_events": 1,
+        "alerts": 0,
+        "compression_ratio": 8.0
+      },
+      {
+        "scenario_id": "SCN12",
+        "scenario_name": "Temporary Occlusion and Reappearance",
+        "frames": 12,
+        "raw_detections": 10,
+        "consolidated_events": 1,
+        "alerts": 1,
+        "compression_ratio": 10.0
+      }
+    ]
+  },
+  "experiment_3": {
+    "name": "Experiment 3: Loitering Threshold Sweep",
+    "results": [
+      {
+        "loitering_threshold_s": 10.0,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "total_alerts": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alert_rate": 0.0,
+        "duplicate_alert_rate": 0.0,
+        "avg_ms_per_frame": 0.06
+      },
+      {
+        "loitering_threshold_s": 20.0,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "total_alerts": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alert_rate": 0.0,
+        "duplicate_alert_rate": 0.0,
+        "avg_ms_per_frame": 0.06
+      },
+      {
+        "loitering_threshold_s": 30.0,
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "total_alerts": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alert_rate": 0.0,
+        "duplicate_alert_rate": 0.0,
+        "avg_ms_per_frame": 0.06
+      },
+      {
+        "loitering_threshold_s": 45.0,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "total_alerts": 5,
+        "precision": 1.0,
+        "recall": 0.833,
+        "false_alert_rate": 0.0,
+        "duplicate_alert_rate": 0.0,
+        "avg_ms_per_frame": 0.076
+      },
+      {
+        "loitering_threshold_s": 60.0,
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 2,
+        "total_alerts": 4,
+        "precision": 1.0,
+        "recall": 0.667,
+        "false_alert_rate": 0.0,
+        "duplicate_alert_rate": 0.0,
+        "avg_ms_per_frame": 0.09
+      }
+    ]
+  },
+  "experiment_4_providers": {
+    "status": "SKIPPED (no live external API credentials configured)",
+    "note": "Configure Gemini, OpenAI, or Anthropic API keys to execute live provider latency/quality comparisons."
+  }
+}

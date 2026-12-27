@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Project Documentation
+SUBMISSION_STEPS.md
+
+# Secrets & Environment Variables
+.env
+.env.*
+.streamlit/secrets.toml
+secrets.toml
+*.pem
+*.key
+
+# Runtime Databases
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+data/
+
+# Uploaded Media & Temporary Files
+uploads/
+tmp/
+temp/
+media_cache/
+runtime_frames/
+
+# Model Weights & Training Outputs
+*.pt
+*.pth
+*.onnx
+*.engine
+yolo*.pt
+runs/
+
+# OS & IDE Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build & Distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs
+*.log
+
+# Streamlit
+.streamlit/credentials.toml

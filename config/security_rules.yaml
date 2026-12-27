@@ -1,0 +1,107 @@
+property:
+  name: "Sentinel Compound"
+  center_lat: 18.5204
+  center_lon: 73.8567
+  altitude_min_m: 5.0
+  altitude_max_m: 120.0
+  max_lat_delta: 0.02
+  max_lon_delta: 0.02
+
+zones:
+  - name: "Main Gate"
+    restricted: false
+    lat_range: [18.5196, 18.5201]
+    lon_range: [73.8562, 73.8572]
+    color: "#38BDF8"
+    rect: [0.43, 0.76, 0.58, 0.94]
+  - name: "Parking Area"
+    restricted: false
+    lat_range: [18.5201, 18.5206]
+    lon_range: [73.8558, 73.8565]
+    color: "#22C55E"
+    rect: [0.08, 0.48, 0.32, 0.80]
+  - name: "Garage"
+    restricted: false
+    lat_range: [18.5201, 18.5206]
+    lon_range: [73.8565, 73.8572]
+    color: "#A78BFA"
+    rect: [0.40, 0.45, 0.59, 0.67]
+  - name: "Warehouse"
+    restricted: false
+    lat_range: [18.5206, 18.5212]
+    lon_range: [73.8558, 73.8565]
+    color: "#F59E0B"
+    rect: [0.05, 0.08, 0.48, 0.40]
+  - name: "Restricted Zone"
+    restricted: true
+    lat_range: [18.5206, 18.5212]
+    lon_range: [73.8568, 73.8576]
+    color: "#EF4444"
+    rect: [0.55, 0.08, 0.89, 0.34]
+  - name: "Residential Building"
+    restricted: false
+    lat_range: [18.5201, 18.5206]
+    lon_range: [73.8572, 73.8578]
+    color: "#14B8A6"
+    rect: [0.69, 0.47, 0.90, 0.78]
+
+tracking:
+  max_gap_seconds: 12.0
+  min_confidence: 0.35
+  exit_timeout_seconds: 15.0
+
+after_hours:
+  start_hour: 22
+  end_hour: 6
+
+rules:
+  LOITERING:
+    enabled: true
+    object_types: ["person"]
+    zones: ["Main Gate"]
+    duration_threshold_seconds: 30.0
+    severity: "HIGH"
+    cooldown_seconds: 60.0
+    description: "Person remained near Main Gate longer than configured threshold."
+
+  AFTER_HOURS_INTRUSION:
+    enabled: true
+    object_types: ["person"]
+    zones: ["Restricted Zone"]
+    start_hour: 22
+    end_hour: 6
+    duration_threshold_seconds: 0.0
+    severity: "CRITICAL"
+    cooldown_seconds: 60.0
+    description: "Person detected inside Restricted Zone during after-hours window (22:00-06:00)."
+
+  REPEATED_VEHICLE_ENTRY:
+    enabled: true
+    object_types: ["car", "truck", "bus", "motorcycle"]
+    zones: ["Main Gate"]
+    min_entries: 2
+    severity: "MEDIUM"
+    cooldown_seconds: 120.0
+    description: "Same tracked vehicle entered Main Gate more than once in the session."
+
+  RESTRICTED_ZONE_ACCESS:
+    enabled: true
+    object_types: ["person"]
+    zones: ["Restricted Zone"]
+    duration_threshold_seconds: 0.0
+    severity: "HIGH"
+    cooldown_seconds: 60.0
+    description: "Person entered configured Restricted Zone."
+
+  EMERGENCY:
+    enabled: true
+    keywords: ["smoke", "fire", "emergency", "hazard"]
+    severity: "CRITICAL"
+    cooldown_seconds: 60.0
+    description: "Simulated emergency condition or explicit hazard indicator detected."
+
+  NORMAL_MOVEMENT:
+    enabled: true
+    severity: "NONE"
+    cooldown_seconds: 0.0
+    description: "Normal pedestrian or vehicle movement; generates no security alert."

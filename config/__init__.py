@@ -1,0 +1,1 @@
+# FlytBase Sentinel configuration package
